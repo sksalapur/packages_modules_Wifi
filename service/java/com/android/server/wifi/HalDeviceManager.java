@@ -2582,8 +2582,16 @@ public class HalDeviceManager {
                     }
                 }
                 if (!configureChipSuccess) {
-                    Log.e(TAG, "executeChipReconfiguration: configureChip error");
-                    return null;
+                    // MediaTek MT6833: the vendor HAL performs the chip configuration
+                    // correctly (interface handles for wlan0/wlan1/p2p0 are created
+                    // immediately afterwards and are usable) but still reports failure,
+                    // because Android 16's AIDL chip queries it does not implement return
+                    // empty (chipCapabilities={}, radioCombinations=null). Aborting here
+                    // tore down the whole stack and made WiFi impossible to enable.
+                    // Log and continue; if the chip genuinely is not configured the
+                    // subsequent createIface call fails and we return null there anyway.
+                    Log.w(TAG, "executeChipReconfiguration: configureChip reported failure,"
+                            + " continuing (vendor HAL quirk)");
                 }
             } else {
                 // remove all interfaces on the delete list
