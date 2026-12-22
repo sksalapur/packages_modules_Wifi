@@ -13,4 +13,3 @@ Forked from [VoltageOS/packages_modules_Wifi](https://github.com/VoltageOS/packa
 - **[AOSP](https://android.googlesource.com/platform/packages/modules/Wifi)** & **[VoltageOS](https://github.com/VoltageOS)** — Base Wi-Fi mainline module.
 - **[cristidclxvi](https://github.com/cristidclxvi)** — `wifi_mtk_configurechip_quirk.patch` & `wifi_countrycode_chip_fallback.patch`.
 - **[fieldmar](https://github.com/fieldmar)** — `wifi_softap_share_sta_channel.patch` repeater-mode hotspot fix.
-- **[sksalapur](https://github.com/sksalapur)** — VoltageOS 17 (`voltage-17`) integration.
